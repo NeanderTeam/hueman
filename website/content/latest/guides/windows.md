@@ -245,6 +245,35 @@ targets:
 - The theme header declares `IsDark` from the palette background, so light
   palettes are flagged correctly in Flow's theme list.
 
+## Check that it works
+
+Run one target at a time, starting with a dry run. `-v` makes it print the
+paths it would write:
+
+```sh
+hueman set <palette> --dry-run -v --only yasb_theme
+hueman set <palette> --dry-run -v --only flowlauncher_theme
+```
+
+Then apply for real, still one target at a time:
+
+```sh
+hueman set <palette> --only yasb_theme          # YASB should restyle by itself
+hueman set <palette> --only flowlauncher_theme  # then select the theme again in Flow
+```
+
+If YASB does not change, look at its log. By default it is
+`%USERPROFILE%\.config\yasb\yasb.log`; check there for errors right after the
+reload. If the summary line says `skipped: 1`, the file or folder the target
+needs does not exist yet; add `-v` to see which one.
+
+Try at least one light palette (for example `gruvbox-light`) as well as a dark
+one. Contrast is the part most likely to look wrong on one and fine on the
+other, and Flow's theme list should flag the light one as light.
+
+`--only` and `--dry-run` never publish shared state, so these checks do not
+touch `state_sync`.
+
 ## Telegram
 
 hueman can also theme Telegram on Android: the packaged template
