@@ -44,6 +44,9 @@ runs `scripts/freeze-docs.sh vX.Y.Z` before tagging, in the same
 2. Copies `website/skills/latest/` → `website/skills/vX.Y.Z/` when present
 3. Inserts the release entry in `website/data/versions.json` and marks the
    previous release snapshot as `supported`
+4. Bumps `metadata.version` and `compatible-with.hueman` in
+   `skills/hueman/SKILL.md` and `website/skills/latest/hueman/SKILL.md` before
+   the skills copy, so the snapshot matches the release
 
 Do **not** open a follow-up PR just to freeze docs. To dry-run locally:
 
