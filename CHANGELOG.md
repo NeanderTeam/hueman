@@ -20,6 +20,7 @@ All notable changes to this project are documented here.
 
 ### Documentation
 
+- Explain what to version with state_sync (418b126)
 - Translate telegram example and config comments to English (c946ebc)
 - Tighten landing copy (c202939)
 - Translate windows examples to English (86062ea)
