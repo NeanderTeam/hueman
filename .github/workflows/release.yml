@@ -80,6 +80,9 @@ jobs:
           # The site reads its own copy of the changelog (landing kicker, docs).
           cp CHANGELOG.md website/data/changelog.md
           git add CHANGELOG.md website/data/changelog.md website/content/"$VERSION" website/data/versions.json
+          for f in skills/hueman/SKILL.md website/skills/latest/hueman/SKILL.md; do
+            [[ -f "$f" ]] && git add "$f"
+          done
           if [[ -d website/skills/"$VERSION" ]]; then
             git add website/skills/"$VERSION"
           fi
