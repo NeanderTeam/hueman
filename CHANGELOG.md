@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Bug Fixes
 
+- Bump the skill version when freezing docs (94522ab)
 - Hide the inactive landing/docs view (d9942da)
 
 ### CI
