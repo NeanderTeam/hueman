@@ -105,6 +105,31 @@ Meant for shell startup:
 
 `set --dry-run` and `set --only` never publish, so they cannot seed state.
 
+## What to version in your dotfiles
+
+The shared state is only the active palette name and a revision number. The
+files hueman generates are written by each machine on its own, so they are
+not something to share through git.
+
+- **Local, do not version:** targets in `overwrite` mode (hueman owns the
+  whole file and rewrites it on every `set` or `sync`), the `state_file`, and
+  its `<state_file>.revision` companion. If you commit an overwrite output,
+  every `set` leaves it modified and a later `git pull` can stop on the
+  conflict.
+- **Safe to version:** the files you edit by hand, including the ones hueman
+  only patches. In `patch` mode hueman changes just the managed part and the
+  rest of the file stays yours.
+- **Already out of the way:** `state_file` defaults to
+  `~/.config/hueman/current`, which is not inside the repo you point `repo`
+  at. It only ends up in a repo if you link or track `~/.config/hueman`
+  yourself.
+
+Because overwrite outputs are not in the repo, a fresh clone does not have
+them until the first `set` or `sync` runs. If you bootstrap machines with an
+install script, add `hueman sync -q` at the end so a new node comes up already
+themed. Note that patch targets are conservative: if the file to patch does
+not exist yet, hueman skips it instead of creating it.
+
 ## Run `sync` automatically
 
 ```sh
