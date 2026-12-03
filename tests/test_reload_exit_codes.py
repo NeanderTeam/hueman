@@ -243,3 +243,9 @@ def test_sync_valid_placeholders_still_apply(tmp_path):
     assert a.sync() == (0, "applied")
     assert marker.read_text() == "red\n"
     assert a.local_revision() == 3
+
+
+def test_run_reload_times_out_and_returns_124(caplog):
+    caplog.set_level(logging.INFO, logger="hueman-tests")
+    assert run_reload("sleep 2", LOG, timeout=1) == 124
+    assert "timed out" in caplog.text

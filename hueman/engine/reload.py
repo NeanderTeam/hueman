@@ -35,13 +35,18 @@ def expand_command(cmd: str, name: str, palette: dict) -> str:
     return _PLACEHOLDER.sub(repl, cmd)
 
 
-def _run(label: str, cmd: str, logger, verbose: bool = False) -> int:
+def _run(label: str, cmd: str, logger, verbose: bool = False, timeout: int = 15) -> int:
     """Run `cmd`, hiding successful command output unless verbose is requested."""
-    result = subprocess.run(
-        ["sh", "-c", cmd],
-        capture_output=not verbose,
-        text=True,
-    )
+    try:
+        result = subprocess.run(
+            ["sh", "-c", cmd],
+            capture_output=not verbose,
+            text=True,
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        logger.warning(f"{label}: {cmd} timed out after {timeout}s")
+        return 124
     if verbose:
         logger.info(f"{label}: {cmd} (exit {result.returncode})")
     elif result.returncode:
@@ -51,11 +56,11 @@ def _run(label: str, cmd: str, logger, verbose: bool = False) -> int:
     return result.returncode
 
 
-def run_reload(cmd: str, logger, verbose: bool = False) -> int:
+def run_reload(cmd: str, logger, verbose: bool = False, timeout: int = 15) -> int:
     """Run a target reload command; return its exit code (0 if no command)."""
     if not cmd:
         return 0
-    return _run("reload", cmd, logger, verbose)
+    return _run("reload", cmd, logger, verbose, timeout)
 
 
 def run_post_apply(commands: list, logger, verbose: bool = False) -> list:
