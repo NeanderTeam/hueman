@@ -101,6 +101,16 @@ targets:
   #   skip_unless_path_exists: "/mnt/c/Windows/System32/schtasks.exe"
   #   outputs: ["/mnt/c/Users/ME/AppData/Local/DotfilesTheme/taskbar-colors.json"]
 
+  # --- Neovim colorscheme (hueman.nvim plugin). Renders only the palette
+  # table, as a Lua module named `hueman_palette`; the highlights live in the
+  # plugin. Run `:colorscheme hueman` again to pick up a new palette.
+  # nvim_hueman:
+  #   template: nvim_hueman_palette.lua.j2
+  #   palette_key: kitty
+  #   mode: overwrite
+  #   outputs: ["~/.config/nvim/lua/hueman_palette.lua"]
+  #   skip_unless_path_exists: "~/.config/nvim"
+
   # --- YASB and Flow Launcher (Windows, from WSL). They require `win_home` in
   # `vars` (e.g. "/mnt/c/Users/ME"). YASB: `patch` only replaces the
   # `:root { ... }` block of its styles.css (it does not create the file; YASB
