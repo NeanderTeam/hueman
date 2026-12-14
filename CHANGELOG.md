@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Bug Fixes
 
+- Time out hung reload and post_apply commands (1042b8e)
 - Bump the skill version when freezing docs (94522ab)
 - Hide the inactive landing/docs view (d9942da)
 
@@ -33,6 +34,7 @@ All notable changes to this project are documented here.
 
 ### Features
 
+- Add neovim palette template for hueman.nvim (83025b8)
 - Link tool chips and add posting, tuicr and sshub (2470faa)
 - Redesign landing with demo reel and windows screenshot (cf55395)
 - Add telegram attheme template (4a96746)
