@@ -22,6 +22,7 @@ All notable changes to this project are documented here.
 
 ### Documentation
 
+- Add manual verification notes for YASB and Flow Launcher (766ae9c)
 - Explain what to version with state_sync (418b126)
 - Translate telegram example and config comments to English (c946ebc)
 - Tighten landing copy (c202939)
