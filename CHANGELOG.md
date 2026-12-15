@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Bug Fixes
 
+- Read palettes and patch targets as utf-8 (b8cfa7c)
 - Time out hung reload and post_apply commands (1042b8e)
 - Bump the skill version when freezing docs (94522ab)
 - Hide the inactive landing/docs view (d9942da)
@@ -40,6 +41,10 @@ All notable changes to this project are documented here.
 - Redesign landing with demo reel and windows screenshot (cf55395)
 - Add telegram attheme template (4a96746)
 - Add yasb and flow launcher themes (95c726a)
+
+### Testing
+
+- Cover utf-8 reads of palettes and patch targets (bf42802)
 
 ## [0.3.1] - 2026-11-05
 
