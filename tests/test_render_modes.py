@@ -252,3 +252,19 @@ def test_known_palette_key_does_not_log_missing_section(tmp_path):
     assert out.read_text() == "x"
     assert log.infos == []
     assert log.warnings == []
+
+
+def test_patch_reads_existing_file_as_utf8(tmp_path):
+    env = env_with(tmp_path, **{"t.j2": "new\n"})
+    out = tmp_path / "o"
+    target = Target(name="t", template="t.j2", outputs=[out],
+                    mode="patch", patch=PatchSpec(marker_begin="# BEGIN", marker_end="# END"))
+    out.write_bytes("ñáéíóú\n# BEGIN\nold\n# END\n".encode("utf-8"))
+    render_target(env, target, "n", {}, False, LOG)
+    assert out.read_bytes() == "ñáéíóú\n# BEGIN\nnew\n# END\n".encode("utf-8")
+
+
+def test_palette_loader_reads_yaml_as_utf8(tmp_path):
+    (tmp_path / "p.yaml").write_bytes("author: Ñandú\n".encode("utf-8"))
+    loader = PaletteLoader(tmp_path, [], LOG)
+    assert loader.load("p")["author"] == "Ñandú"
