@@ -44,6 +44,7 @@ All notable changes to this project are documented here.
 
 ### Testing
 
+- Cover failed reload and post_apply in the set summary (dc12a1b)
 - Cover utf-8 reads of palettes and patch targets (bf42802)
 
 ## [0.3.1] - 2026-11-05
