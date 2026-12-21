@@ -8,7 +8,7 @@ from hueman.cli import Hueman
 from hueman.engine.config import HuemanConfig
 
 
-def _app(tmp_path, *, post_apply=None):
+def _app(tmp_path, *, post_apply=None, reload=None):
     (tmp_path / "theme.j2").write_text("theme={{ theme_name }}\n")
     (tmp_path / "galaxy.yaml").write_text("kitty: {}\n")
     post_apply = post_apply or []
@@ -22,6 +22,8 @@ def _app(tmp_path, *, post_apply=None):
         "    template: theme.j2\n"
         "    palette_key: kitty\n"
         f"    outputs: ['{tmp_path / 'written.conf'}']\n"
+        + (f"    reload: {reload!r}\n" if reload else "")
+        +
         "  first_skip:\n"
         "    template: theme.j2\n"
         "    palette_key: kitty\n"
@@ -46,6 +48,26 @@ def test_default_set_output_is_concise_english_and_quiet(tmp_path, caplog, capsy
     assert capsys.readouterr().out == "Applied: galaxy (written: 1, skipped: 2, failed: 0)\n"
     assert "Generated:" not in caplog.text
     assert "does not exist; skipped" not in caplog.text
+
+
+def test_failed_reload_is_counted_and_names_the_target(tmp_path, caplog, capsys):
+    app = _app(tmp_path, reload="exit 3")
+
+    with caplog.at_level(logging.WARNING, logger="hueman"):
+        app.set_theme("galaxy")
+
+    assert capsys.readouterr().out == "Applied: galaxy (written: 1, skipped: 2, failed: 1)\n"
+    assert "written: reload failed (exit 3)" in caplog.text
+
+
+def test_failed_post_apply_is_counted_and_named(tmp_path, caplog, capsys):
+    app = _app(tmp_path, post_apply=["exit 4"])
+
+    with caplog.at_level(logging.WARNING, logger="hueman"):
+        app.set_theme("galaxy")
+
+    assert capsys.readouterr().out == "Applied: galaxy (written: 1, skipped: 2, failed: 1)\n"
+    assert "post_apply failed (exit 4): exit 4" in caplog.text
 
 
 def test_dry_run_verbose_retains_paths_and_hook_details(tmp_path, capsys):
