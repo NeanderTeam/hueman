@@ -100,6 +100,9 @@ notes means nothing extra. `polybar` is a deprecated alias of `base`
 `palette_key` and `extra_vars` were checked by rendering each template against
 `catppuccin-mocha`. Output paths are declared by each user.
 
+Writing your own palette? [Add a palette](guides/add-a-palette.md) has a minimal
+skeleton and says which sections are optional.
+
 ## Jinja filters
 
 Templates run in a Jinja sandbox (no reach into Python internals like

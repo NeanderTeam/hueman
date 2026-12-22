@@ -1,0 +1,15 @@
+# hueman palette skeleton: copy it to <palette_dir>/<name>.yaml and edit.
+# Colors are quoted 6-digit hex; an unquoted # starts a YAML comment.
+meta:
+  name: skeleton  # label; use your file name
+
+base:
+  background: "#1a1a1a"      # main background
+  background_alt: "#2a2a2a"  # panels and elevated surfaces
+  foreground: "#e0e0e0"      # text
+  primary: "#89b4fa"         # main accent
+  secondary: "#94e2d5"       # secondary accent
+  alert: "#f38ba8"           # errors
+  success: "#a6e3a1"         # ok
+  warning: "#f9e2af"         # warnings
+  muted: "#7f849c"           # secondary text
