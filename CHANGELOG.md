@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Bug Fixes
 
+- Fail only the target whose template raises (5993892)
 - Read palettes and patch targets as utf-8 (b8cfa7c)
 - Time out hung reload and post_apply commands (1042b8e)
 - Bump the skill version when freezing docs (94522ab)
