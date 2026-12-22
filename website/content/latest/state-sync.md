@@ -66,8 +66,8 @@ Otherwise it does nothing: no writes, no reload (idempotent). The local
 revision lives at `<state_file>.revision`; `state_file` remains only the
 palette name, and `set` updates the revision when publishing.
 
-If remote state names a palette that does not exist on this node, `sync`
-emits a notice (`sync: remote palette '<name>' is unavailable locally`),
+If remote state names a palette that is missing or invalid on this node, `sync`
+emits a notice (`sync: remote palette '<name>' could not be loaded`),
 writes nothing, does not advance the local revision, and exits 0
 (`unknown-palette`), so shell startup is not broken. Remote state whose
 palette name is invalid (path, `..`) is treated as unreadable remote state.

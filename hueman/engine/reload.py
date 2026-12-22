@@ -35,6 +35,12 @@ def expand_command(cmd: str, name: str, palette: dict) -> str:
     return _PLACEHOLDER.sub(repl, cmd)
 
 
+def placeholder_sections(cmd: str) -> set:
+    """Palette sections referenced by the `{section.key}` placeholders of `cmd`."""
+    keys = (m.group(1) for m in _PLACEHOLDER.finditer(cmd))
+    return {key.split(".", 1)[0] for key in keys if "." in key}
+
+
 def _run(label: str, cmd: str, logger, verbose: bool = False, timeout: int = 15) -> int:
     """Run `cmd`, hiding successful command output unless verbose is requested."""
     try:

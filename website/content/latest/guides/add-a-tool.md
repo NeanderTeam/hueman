@@ -18,7 +18,7 @@ Always start local. If it works, optionally ship it packaged.
 1. Know **which config file** the tool reads and its format.
 2. Choose **mode**: `overwrite` (whole file) or `patch` (one block only).
 3. Choose **which palette colors** to use (`palette_key`, almost always
-   `polybar` or `kitty`).
+   `base` or `kitty`).
 4. Write the `.j2` **template**.
 5. Declare the **target** in your config with real `outputs`.
 6. Test with `set --dry-run`, then `set --only <name>`.
@@ -62,12 +62,12 @@ User `template_dirs` **win** over packaged ones: same file name = yours is used.
 ### Available context
 
 - Keys from the `palette_key` section expand at the template root
-  (e.g. with `palette_key: polybar` you use `{{ background }}`, `{{ primary }}`, …).
+  (e.g. with `palette_key: base` you use `{{ background }}`, `{{ primary }}`, …).
 - `theme_name` is always available.
 - `extra_vars` on the target can inject extra dotted palette paths.
 - Global filters: `contrast` (readable text on a background) and `is_dark`.
 
-Minimal semantic section most UIs can map (`polybar` in packaged palettes):
+Minimal semantic section most UIs can map (`base` in packaged palettes):
 
 | Key | Typical use |
 |-----|-------------|
@@ -115,7 +115,7 @@ with those delimiters.
 targets:
   myapp_theme:
     template: myapp_theme.conf.j2
-    palette_key: polybar
+    palette_key: base
     mode: overwrite
     outputs:
       - "~/.config/myapp/theme.conf"
@@ -144,7 +144,7 @@ Important rules:
 targets:
   myapp_block:
     template: myapp_block.j2
-    palette_key: polybar
+    palette_key: base
     mode: patch
     patch:
       marker_begin: "# --- BEGIN hueman myapp ---"
@@ -193,7 +193,7 @@ When the template is generic and reusable:
 1. Copy the `.j2` into `hueman/templates/` on a hueman fork.
 2. Do not put home paths or secrets in it.
 3. If you need **new** palette keys, document the section or reuse
-   `polybar` / `kitty` so existing palettes keep working.
+   `base` / `kitty` so existing palettes keep working.
 4. Add or adjust tests if the repo already covers the case (render, dry-run,
    etc.).
 5. Open a PR to `dev` with a Conventional commit (`feat(templates): ...`).

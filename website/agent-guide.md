@@ -31,9 +31,10 @@ the product **landing**. Docs live in the same `index.html` SPA with
 
 1. **Palette**: YAML under `hueman/palettes/` (packaged) or `palette_dirs` (user).
    Name is the file without `.yaml`; on a name clash the user one wins. Typical
-   sections: `meta`, `kitty` (`color0`–`color15`, cursor…), `polybar`
+   sections: `meta`, `kitty` (`color0`–`color15`, cursor…), `base`
    (`background`, `background_alt`, `foreground`, `primary`, `secondary`,
-   `alert`, `success`, `warning`, `muted`). `p=palettes`
+   `alert`, `success`, `warning`, `muted`; all nine required when present;
+   `polybar` is its deprecated alias). `p=palettes`
 2. **Template**: `.j2` under `hueman/templates/` or `template_dirs` (user wins).
    Sees only the palette section given by `palette_key`, plus `theme_name` and
    `extra_vars`. Filters: `contrast`, `is_dark`.
