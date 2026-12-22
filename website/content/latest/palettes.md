@@ -3,7 +3,7 @@
 YAML under `hueman/palettes/` (packaged) and `palette_dirs` (custom). The palette
 name is the file stem and only allows letters, digits, `.`, `_`, and `-`
 (must start with a letter or digit, no `..`): paths like `/abs/x` or `../x` are
-rejected before touching disk.
+rejected before touching disk. Palette files are read as UTF-8.
 
 ## Precedence
 
@@ -22,7 +22,8 @@ Templates only see the section for their `palette_key` (plus `theme_name` and
 ## The `base` section
 
 `base` holds nine shared colors. A palette may omit the whole section, but when
-it is there all nine keys are required:
+it is there it must be a mapping with all nine keys. The name is reserved for
+these colors.
 
 | Key | Typical use |
 |-----|-------------|
@@ -44,20 +45,20 @@ ERROR: Invalid palette <path>: section 'base' is missing required keys: primary,
 
 ### Deprecated name: `polybar`
 
-`base` used to be called `polybar`. The old name still works in both
-directions: a palette with `polybar:` satisfies `palette_key: base`, and a
+`base` used to be called `polybar`. The old name is still accepted in both
+directions. A palette with `polybar:` satisfies `palette_key: base`, and a
 palette with `base:` satisfies `palette_key: polybar`, `polybar.*` paths in
-`extra_vars`, and `{polybar.primary}` placeholders. Using it logs one warning
-per run:
+`extra_vars` and `{polybar.primary}` placeholders. Using the old name logs one
+warning per run:
 
 ```text
 WARNING: 'polybar' is deprecated and will be removed in a future release; use 'base'
 ```
 
 To migrate, rename the section in your palettes and replace `polybar` with
-`base` in your config. If a palette defines both, each name keeps its own
-values. The `polybar` tool and its template are still supported; only the
-section name changed.
+`base` in your config. If a palette defines both sections, each keeps its own
+values and both need the nine keys. Only the section name changed. The polybar
+tool and its template are still supported.
 
 Which template reads which section: [Packaged templates](targets.md).
 

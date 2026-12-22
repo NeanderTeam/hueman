@@ -8,9 +8,9 @@ spaces); `hueman set` rejects anything else with `Invalid palette name`
 
 ## Start from the skeleton
 
-The skeleton holds only what a palette needs: a name and the nine
-[`base` keys](../palettes.md). In a source checkout it is
-`examples/palettes/skeleton.yaml`. If you installed with pip, copy it from here:
+The skeleton has a name and the nine [`base` keys](../palettes.md). In a source
+checkout it is `examples/palettes/skeleton.yaml`. With a pip or pipx install,
+copy it from here:
 
 ```yaml
 # hueman palette skeleton: copy it to <palette_dir>/<name>.yaml and edit.
@@ -30,8 +30,8 @@ base:
   muted: "#7f849c"           # secondary text
 ```
 
-1. Save it as `~/dotfiles/theme/palettes.custom/my-theme.yaml`, then set
-   `meta.name` and your colors.
+1. Save it as `~/dotfiles/theme/palettes.custom/my-theme.yaml` (UTF-8), then
+   set `meta.name` and your colors.
 2. Declare the directory in your config:
 
 ```yaml
@@ -40,8 +40,8 @@ palette_dirs:
 ```
 
 3. `hueman --config <config> list` should show `my-theme`.
-4. `hueman --config <config> set my-theme --dry-run` shows what would be
-   skipped or fail; run it without `--dry-run` to apply.
+4. `hueman --config <config> set my-theme --dry-run` reports targets that would
+   be skipped or fail. Run it without `--dry-run` to apply.
 
 If the name matches a packaged palette, **the custom one wins**.
 
@@ -98,8 +98,9 @@ To keep such a target without adding the section, point its `extra_vars` at
 In the config written by `hueman init`, the active `kitty` target is therefore
 skipped, and `starship` is patched if `~/.config/starship.toml` already exists.
 
-Inside a section, a variable the template asks for and the palette does not
-provide renders **empty**, with no error. Keep the same keys the packaged
+Inside a per-tool section, a variable the template asks for and the palette does
+not provide usually renders **empty**, with no error. It is a `template error`
+only when the template computes with the value. Keep the same keys the packaged
 palettes use.
 
 ## Upstream

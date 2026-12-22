@@ -5,7 +5,7 @@ Jobs:
 
 | Job | What it does |
 |---|---|
-| `bump` | Computes the version with git-cliff, updates `CHANGELOG.md`, creates the tag and pushes it |
+| `bump` | Computes the version with git-cliff, freezes the docs, updates `CHANGELOG.md`, creates the tag and pushes it |
 | `release` | Creates the GitHub Release from the tag |
 | `publish` | Builds sdist and wheel and uploads to PyPI (Trusted Publishing, `pypi` environment) |
 | `sync-dev` | Fast-forwards `dev` to `main` with `git merge --ff-only` |
@@ -14,6 +14,9 @@ Jobs:
 (or a `BREAKING CHANGE`) since the last tag. A merge to `main` that is only
 docs, CI, or chores publishes nothing. A manual run (`workflow_dispatch`) skips
 that check.
+
+Mark a breaking change with `!` (`feat!:`, `fix!:`) so the changelog flags it.
+While hueman is on 0.x it bumps the minor version, not the major.
 
 ## Retry a failed publish
 

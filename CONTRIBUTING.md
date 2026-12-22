@@ -13,6 +13,8 @@ python -m pytest -q
 - `main` only carries releases; do not target it.
 - Use [Conventional Commits](https://www.conventionalcommits.org/)
   (`feat:`, `fix:`, `docs:`, `ci:`, `chore:`, `test:`).
+- If a change breaks existing configs, palettes or templates, mark it with `!`
+  (`feat!:`, `fix!:`) so the changelog flags it.
 - `CHANGELOG.md` is generated from commit messages. Do not edit it by hand.
 
 ## Tests
