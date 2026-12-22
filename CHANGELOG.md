@@ -39,6 +39,7 @@ All notable changes to this project are documented here.
 
 ### Features
 
+- **BREAKING:** Reject a shared section with missing keys (982fde7)
 - Rename the shared color section to base (3aad9b3)
 - Add neovim palette template for hueman.nvim (83025b8)
 - Link tool chips and add posting, tuicr and sshub (2470faa)
