@@ -1276,6 +1276,7 @@ body[data-view="landing"] .nav-toggle {
   margin: 0;
   display: inline-flex;
   align-items: center;
+  gap: 0.35rem;
   color: var(--fg-soft);
   font-family: var(--font-mono);
   font-size: 0.72rem;

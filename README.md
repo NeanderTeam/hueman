@@ -86,6 +86,8 @@ Bug or idea? Open an issue at
 | `hueman/engine/` | Config, palettes, targets, render, reload, shared state |
 | `hueman/palettes/`, `hueman/templates/` | Packaged YAML palettes and Jinja2 templates |
 | `hueman/data/hueman.config.example.yaml` | Commented external config example (`hueman init`) |
+| `examples/` | Palette skeleton and Windows and Telegram scripts |
+| `skills/` | Agent skill for operating hueman |
 | `tests/` | Test suite |
 | `website/` | Landing + documentation site |
 

@@ -19,10 +19,16 @@ A **target** declares how a template (or patch) reaches one or more files.
 | `extra_vars` | Name → dotted palette path map |
 | `patch` | Patch spec when `mode: patch` |
 
-If `palette_key` is not a section of the palette, the target is skipped with an
+If `palette_key` is not a section of the palette, the target is skipped with a
 WARNING line `... palette has no '<key>' section; skipped` and no error
-(exit 0). A missing template variable renders empty. Only a missing
-`extra_vars` path or a `json_scheme_upsert` section fails (warning + exit 1).
+(exit 0). A missing template variable renders empty, unless the template
+computes with it or reads an attribute of it.
+
+A target fails when its template is not found, raises a Jinja error
+(`template error`) or attempts a blocked operation, when an `extra_vars` path or
+a key needed by `json_scheme_upsert` is missing, when the file to patch is not
+valid JSON, or on a read or write error. hueman logs a warning, continues with
+the other targets and exits 1.
 
 ### Output guards
 
@@ -33,7 +39,8 @@ WARNING line `... palette has no '<key>' section; skipped` and no error
   JSON if `/mnt/c/Windows/System32/schtasks.exe` exists.
 
 A target's `reload` only runs if at least one output was actually written
-(never on `--dry-run`).
+(never on `--dry-run`). It is stopped after 15 seconds and counts as failed; see
+[Configuration](configuration.md).
 
 ## Overwrite
 
@@ -42,7 +49,7 @@ parents unless `skip_if_missing_parent`.
 
 ## Patch
 
-Does not create new files. Strategies:
+Does not create new files. The file being patched is read as UTF-8. Strategies:
 
 - `regex_splice` — block via `marker_regex` or `marker_begin`/`marker_end`,
   with optional `replacements` and `ensure_after`. With `marker_regex`, if
@@ -50,7 +57,8 @@ Does not create new files. Strategies:
   misses), the block is appended at the end; repeating `set` duplicates it if
   the regex does not recognize the inserted block (hueman warns: the problem is
   your `marker_regex`, not a missing anchor)  
-- `json_scheme_upsert` — JSON schemes (e.g. Kitty) without a template  
+- `json_scheme_upsert` — a color scheme inside a JSON file, such as Windows
+  Terminal's `settings.json`, built from the `kitty` section without a template  
 
 ## Packaged templates
 
@@ -74,6 +82,7 @@ notes means nothing extra. `polybar` is a deprecated alias of `base`
 | `lazydocker_theme.yml.j2` | lazydocker | — | Does not read palette variables |
 | `leaf_theme.toml.j2` | leaf | `base` | — |
 | `newt_colors.j2` | newt / whiptail | `base` | — |
+| `nvim_hueman_palette.lua.j2` | Neovim ([hueman.nvim](https://github.com/NeanderTeam/hueman.nvim)) | `kitty` | Writes only the color table, as a Lua module; the plugin provides the highlights |
 | `nvim_nightfox_theme.lua.j2` | Neovim (nightfox) | `kitty` | — |
 | `omp.omp.json.j2` | oh-my-posh | `omp` | `jinja_delimiters: ["[[", "]]"]`: JSON already uses Go `{{ }}` |
 | `opencode_theme.json.j2` | opencode | `base` | Needs `extra_vars`: `active_border_color`, `inactive_border_color`, `color4`, `color5`, `color13`. Source is up to you; the `kitty` section has them |

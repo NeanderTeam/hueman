@@ -67,7 +67,7 @@ User `template_dirs` **win** over packaged ones: same file name = yours is used.
 - `extra_vars` on the target can inject extra dotted palette paths.
 - Global filters: `contrast` (readable text on a background) and `is_dark`.
 
-Minimal semantic section most UIs can map (`base` in packaged palettes):
+Most UIs can be mapped to the `base` section, which has these nine keys:
 
 | Key | Typical use |
 |-----|-------------|
@@ -185,6 +185,8 @@ Check:
 - Useful placeholders: `{name}` / `{palette}`, and `{section.key}` inside the
   palette (shell-quoted). Shell `${VAR}` is left alone.
 - Policy `reload_failure: warn|error` (global or per target).
+- A command is stopped after 15 seconds. Redirect the output of anything you
+  leave in the background ([Configuration](../configuration.md)).
 
 ## 6. Ship support upstream (optional)
 
@@ -207,7 +209,8 @@ Example packaged targets live in `hueman/data/hueman.config.example.yaml` (or
 
 | Symptom | Likely cause |
 |---------|----------------|
-| `missing template …` in real-config tests | Template only exists as custom while something expects packaged; package it or align names |
+| `template '<name>' not found` | The file name does not match, or its directory is not in `template_dirs` |
+| `template error (...)` | The template has a Jinja syntax error or uses an undefined value in an expression; only that target fails |
 | Empty values in the file | Missing palette key, or `palette_key` pointing at the wrong key inside a valid section: Jinja renders empty |
 | Literal `{{ background }}` written out | Only with `jinja_delimiters` that do not match the template |
 | Target skipped | `palette_key` that is not a palette section (WARNING `palette has no '<key>' section; skipped`) / `skip_unless_path_exists` / missing parent / patch on a missing file |

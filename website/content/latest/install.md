@@ -43,8 +43,8 @@ pip install -e .
 hueman --version
 ```
 
-The version comes from git tags. On a development checkout, `./init.sh` runs
-smoke checks and the test suite.
+The version comes from git tags. To run the test suite, install with
+`pip install -e ".[dev]"` and run `python -m pytest -q`.
 
 ## User config
 
@@ -81,7 +81,7 @@ python3 -m pip install -U hueman-cli   # if you used pip
 ```
 
 Check the version with `hueman --version`. Your config is left alone; see the
-[changelog](changelog.md) for what changed between releases.
+[changelog](https://github.com/NeanderTeam/hueman/blob/main/CHANGELOG.md) for what changed between releases.
 
 ## Uninstall
 

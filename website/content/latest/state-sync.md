@@ -66,7 +66,8 @@ Otherwise it does nothing: no writes, no reload (idempotent). The local
 revision lives at `<state_file>.revision`; `state_file` remains only the
 palette name, and `set` updates the revision when publishing.
 
-If remote state names a palette that is missing or invalid on this node, `sync`
+If remote state names a palette that cannot be loaded on this node (missing or
+invalid file), `sync`
 emits a notice (`sync: remote palette '<name>' could not be loaded`),
 writes nothing, does not advance the local revision, and exits 0
 (`unknown-palette`), so shell startup is not broken. Remote state whose
@@ -76,8 +77,8 @@ Meant for shell startup:
 
 - Quiet when nothing changed; never hangs (each git call has a timeout,
   `state_sync.timeout`, default 15 s; ssh with `BatchMode`).
-- Only exits non-zero on real errors (missing palette, failed target under
-  `reload_failure`).
+- Exits non-zero when a target fails, when a hook fails under
+  `reload_failure: error`, or when the config is invalid.
 - No network, no remote, or no `state_sync` exits 0 with a stderr notice;
   `-q/--quiet` silences them.
 - Never applies local-cache data when the remote is unreachable.
