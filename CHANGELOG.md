@@ -36,6 +36,7 @@ All notable changes to this project are documented here.
 
 ### Features
 
+- Rename the shared color section to base (3aad9b3)
 - Add neovim palette template for hueman.nvim (83025b8)
 - Link tool chips and add posting, tuicr and sshub (2470faa)
 - Redesign landing with demo reel and windows screenshot (cf55395)
