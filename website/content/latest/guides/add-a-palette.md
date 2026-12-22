@@ -83,7 +83,7 @@ target **fails**: nothing is written for it, the other targets still run, and
 | `opencode_theme.json.j2` | `kitty.*` | written with empty colors |
 | `posting_theme.yaml.j2` | `pi.vars.elevatedBg` | written with an empty color |
 | `yasb_root.css.j2` | `kitty.*` | written with empty colors |
-| `telegram.attheme.j2` | `kitty.*` | `set` aborts with a traceback |
+| `telegram.attheme.j2` | `kitty.*` | fails with a `template error` |
 
 To keep such a target without adding the section, point its `extra_vars` at
 `base` keys instead, for example `border_active: base.primary`.

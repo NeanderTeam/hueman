@@ -256,6 +256,8 @@ def render_target(env, target, name, palette, dry_run, logger, stats=None, verbo
         raise TargetRenderError(
             f"{target.name}: template attempted a disallowed sandbox operation ({exc})"
         ) from exc
+    except jinja2.TemplateError as exc:
+        raise TargetRenderError(f"{target.name}: template error ({exc})") from exc
     except OSError as exc:
         raise TargetRenderError(f"{target.name}: I/O error ({exc})") from exc
     except (KeyError, TypeError) as exc:
