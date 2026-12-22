@@ -12,8 +12,8 @@ Static site under `website/`: the bare URL (`/` or `index.html` with no query) i
 the product **landing**. Docs live in the same `index.html` SPA with
 `?v=<version>&p=<pageId>` (e.g. `?p=intro`, `?v=latest&p=install`). Page ids:
 `intro`, `install`, `quickstart`, `cli`, `configuration`, `targets`, `palettes`,
-`state-sync`, `add-tool`, `add-palette`, `termux`, `windows`, `architecture`,
-`troubleshooting`, `changelog`.
+`state-sync`, `add-tool`, `add-palette`, `termux`, `windows`, `releases`,
+`architecture`, `troubleshooting`, `changelog`.
 
 ## The idea in five lines
 
@@ -31,9 +31,10 @@ the product **landing**. Docs live in the same `index.html` SPA with
 
 1. **Palette**: YAML under `hueman/palettes/` (packaged) or `palette_dirs` (user).
    Name is the file without `.yaml`; on a name clash the user one wins. Typical
-   sections: `meta`, `kitty` (`color0`–`color15`, cursor…), `polybar`
+   sections: `meta`, `kitty` (`color0`–`color15`, cursor…), `base`
    (`background`, `background_alt`, `foreground`, `primary`, `secondary`,
-   `alert`, `success`, `warning`, `muted`). `p=palettes`
+   `alert`, `success`, `warning`, `muted`; all nine required when present;
+   `polybar` is its deprecated alias). `p=palettes`
 2. **Template**: `.j2` under `hueman/templates/` or `template_dirs` (user wins).
    Sees only the palette section given by `palette_key`, plus `theme_name` and
    `extra_vars`. Filters: `contrast`, `is_dark`.
@@ -132,18 +133,22 @@ Gather first: config path in use, full output, exit code. Official summary:
 | Symptom | Cause (verified in code) | Check |
 |---|---|---|
 | `Config not found` | No path in the resolution order exists | `echo "$HUEMAN_CONFIG"`; `hueman init` or pass `--config` |
-| Palette missing / `Palette not found` | File is not `.yaml`, dir absent from `palette_dirs`, or invalid YAML (`Invalid palette`, exit 1) | `list`; the error lists available names |
+| Palette missing / `Palette not found` | File is not `.yaml`, or its dir is absent from `palette_dirs` | `list`; the error lists available names |
+| `Invalid palette <path>: ...` (exit 1, nothing written) | Invalid YAML, or a `base`/`polybar` section that is not a mapping or lacks one of its nine keys | The message names the file and the missing keys |
+| `'polybar' is deprecated` WARNING | A palette or the config uses the old name of `base` | Rename it in both |
 | `template '<x>' not found` | Wrong `.j2` name or outside `template_dirs`/`hueman/templates/`; target skipped, exit 1 | Exact file name |
+| `template error (...)` | Jinja error in that template (syntax, or an undefined value used in an expression); only that target fails, exit 1 | The template and its `extra_vars` |
 | Target does not write and no error | `skip_unless_path_exists` or `skip_if_missing_parent` not met; `patch` on a missing file; `--only` or `--dry-run` | With `-v`, look for skip lines; default mode only shows the summary counts |
 | WARNING `... palette has no '<key>' section; skipped` | `palette_key` is not a top-level palette section (exit 0, not an error) | Compare `palette_key` with the YAML top-level keys |
 | `palette '<x>' lacks required key '<k>'` | Missing `extra_vars` path or `json_scheme_upsert` key; target skipped, exit 1 | Add the key to the palette |
 | Empty values in the output | Missing template variable in the section: Jinja renders empty, does not fail | Diff `.j2` variables against the section |
+| `timed out after 15s` | `reload`/`post_apply` did not finish, or a background process kept stdout or stderr open (exit 124) | Redirect its output: `cmd >/dev/null 2>&1 &` |
 | Literal `{{ ... }}` in the output | Delimiters other than expected | Target `jinja_delimiters` |
 | Patch duplicates the block | `marker_regex` with no match and no `insert_after_section_regex`: block is **appended**; if the regex still does not match the inserted block, hueman warns (cause is `marker_regex`) | Review the regex; `(?m)` if you use `^`/`$` in `ensure_after` |
 | Exit 1 with theme applied | Some target skipped on error, or `reload_failure: error` and a hook returned ≠ 0 | Messages `reload failed (exit N)` / `post_apply failed`; summary `failed:` count |
 | Reload “does nothing” | Only runs after an effective write and without `--dry-run`; uses `sh -c` | With `-v`, log shows `reload: <cmd> (exit N)`; have the human run it by hand |
 | `set` or `sync` fails with `Invalid config: unknown placeholder` (before writing; `sync` does not advance revision) | Unknown `{section.key}` in `reload`/`post_apply` | Fix the key; shell `${VAR}` is left alone |
-| `sync` does not apply | Remote unreachable, no state, remote palette missing locally (notice, exit 0, revision not advanced) or invalid name, or local revision >= remote (never applies cache) | `status`, `Drift:` line (`in sync`, `behind`, `ahead`, `no remote state`, `remote unreachable`); `type: file` folder is not created |
+| `sync` does not apply | Remote unreachable, no state, remote palette that cannot be loaded locally (`could not be loaded`, exit 0, revision not advanced), or local revision >= remote (never applies cache) | `status`, `Drift:` line (`in sync`, `behind`, `ahead`, `no remote state`, `remote unreachable`); `type: file` folder is not created |
 
 ## Rules for you
 

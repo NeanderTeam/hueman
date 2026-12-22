@@ -86,7 +86,7 @@ targets:
   qutebrowser_windows:
     template: qutebrowser_theme.py.j2
     mode: overwrite
-    palette_key: polybar
+    palette_key: base
     skip_if_missing_parent: true
     outputs:
       - "${win_home}/AppData/Roaming/qutebrowser/config/modules/themes/current.py"
@@ -100,7 +100,7 @@ Windhawk's `windows-11-taskbar-styler` mod stores colors in the registry
 (`HKLM`), which WSL cannot write. The fix is two parts:
 
 1. hueman writes a JSON with `fill` and `text` (template
-   `windhawk_taskbar.json.j2`, `polybar` section: `background` and `primary`).
+   `windhawk_taskbar.json.j2`, `base` section: `background` and `primary`).
 2. A Windows scheduled task with elevated privileges reads that JSON and
    applies the colors. A task is used because `schtasks.exe /run` can launch it
    from WSL without a UAC prompt; elevation is granted once when installing it.
@@ -110,7 +110,7 @@ targets:
   windhawk_taskbar:
     template: windhawk_taskbar.json.j2
     mode: overwrite
-    palette_key: polybar
+    palette_key: base
     skip_if_missing_parent: true
     skip_unless_path_exists: /mnt/c/Windows/System32/schtasks.exe
     outputs:
@@ -142,13 +142,13 @@ examples to adapt and were not tested on Windows; read them before use.
 [YASB](https://github.com/amnweb/yasb) is a Qt status bar that also hosts the
 system tray. hueman only owns the `:root { ... }` variables block of its
 `styles.css`; widgets and the rest of the CSS stay yours. Template
-`yasb_root.css.j2` (`polybar` section, plus `kitty` border colors).
+`yasb_root.css.j2` (`base` section, plus `kitty` border colors).
 
 ```yaml
 targets:
   yasb_theme:
     template: yasb_root.css.j2
-    palette_key: polybar
+    palette_key: base
     extra_vars:
       border_active: kitty.active_border_color
       border_inactive: kitty.inactive_border_color
@@ -219,14 +219,14 @@ Related notes:
 [Flow Launcher](https://www.flowlauncher.com/) themes are WPF `ResourceDictionary`
 files. hueman writes its own theme, `Hueman.xaml`, in the user themes folder and
 never touches the themes that ship with Flow. Template
-`flowlauncher_theme.xaml.j2` (`polybar` section, plus `kitty.active_border_color`
+`flowlauncher_theme.xaml.j2` (`base` section, plus `kitty.active_border_color`
 for the window border).
 
 ```yaml
 targets:
   flowlauncher_theme:
     template: flowlauncher_theme.xaml.j2
-    palette_key: polybar
+    palette_key: base
     extra_vars:
       border_active: kitty.active_border_color
     mode: overwrite
@@ -244,6 +244,35 @@ targets:
   use it.
 - The theme header declares `IsDark` from the palette background, so light
   palettes are flagged correctly in Flow's theme list.
+
+## Check that it works
+
+Run one target at a time, starting with a dry run. `-v` makes it print the
+paths it would write:
+
+```sh
+hueman set <palette> --dry-run -v --only yasb_theme
+hueman set <palette> --dry-run -v --only flowlauncher_theme
+```
+
+Then apply for real, still one target at a time:
+
+```sh
+hueman set <palette> --only yasb_theme          # YASB should restyle by itself
+hueman set <palette> --only flowlauncher_theme  # then select the theme again in Flow
+```
+
+If YASB does not change, look at its log. By default it is
+`%USERPROFILE%\.config\yasb\yasb.log`; check there for errors right after the
+reload. If the summary line says `skipped: 1`, the file or folder the target
+needs does not exist yet; add `-v` to see which one.
+
+Try at least one light palette (for example `gruvbox-light`) as well as a dark
+one. Contrast is the part most likely to look wrong on one and fine on the
+other, and Flow's theme list should flag the light one as light.
+
+`--only` and `--dry-run` never publish shared state, so these checks do not
+touch `state_sync`.
 
 ## Telegram
 

@@ -232,7 +232,7 @@ def render_patch(env, target, name, palette, dry_run, logger, stats=None, verbos
                 logger.info(f"{target.name}: {out} not found; skipped")
             _record(stats, "skipped")
             continue
-        original = out.read_text()
+        original = out.read_text(encoding="utf-8")
         content = _apply_regex_splice(original, rendered, patch, logger)
         _write(out, content, dry_run, logger, stats, verbose, target.make_executable)
         wrote = True
@@ -256,6 +256,8 @@ def render_target(env, target, name, palette, dry_run, logger, stats=None, verbo
         raise TargetRenderError(
             f"{target.name}: template attempted a disallowed sandbox operation ({exc})"
         ) from exc
+    except jinja2.TemplateError as exc:
+        raise TargetRenderError(f"{target.name}: template error ({exc})") from exc
     except OSError as exc:
         raise TargetRenderError(f"{target.name}: I/O error ({exc})") from exc
     except (KeyError, TypeError) as exc:

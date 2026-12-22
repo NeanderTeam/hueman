@@ -90,8 +90,9 @@ In that setup, omit `reload` on the target: the watcher handles it.
   there; drop `reload` and use the watcher.
 - **Watcher does not start**: a stale `.theme-watcher.pid` is ignored if the
   process is gone; check execute permissions and the shebang path.
-- **Missing key**: if a custom palette omits `cursor` or `colorN`, that
-  target fails (warning and exit 1); copy keys from a packaged palette.
+- **Empty values** (`cursor=`): the palette's `kitty` section lacks that key.
+  It is not an error; copy the key from a packaged palette.
+- **Target skipped**: the palette has no `kitty` section.
 
 ## See also
 

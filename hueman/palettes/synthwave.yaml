@@ -57,7 +57,7 @@ tmux:
   segment_alert_fg: "#ff3864"
   window_inactive_fg: "#b893ce"
 
-polybar:
+base:
   background: "#170b2f"
   background_alt: "#241044"
   foreground: "#f8e7ff"

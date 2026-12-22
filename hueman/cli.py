@@ -16,8 +16,10 @@ from pathlib import Path
 from . import __version__
 from .engine.config import VAR_NAME_RE, ConfigError, HuemanConfig
 from .engine.fsutil import atomic_write_text
-from .engine.palettes import PaletteLoader
-from .engine.reload import PlaceholderError, expand_command, run_post_apply, run_reload
+from .engine.palettes import DEPRECATED_SECTION, PaletteLoader
+from .engine.reload import (
+    PlaceholderError, expand_command, placeholder_sections, run_post_apply, run_reload,
+)
 from .engine.statesource import ReadResult, State, build_source
 from .engine.render import TargetRenderError, make_jinja_env, render_target
 from .resources import packaged_example_config, packaged_palettes_dir, packaged_templates_dir
@@ -105,6 +107,20 @@ class Hueman:
             )
         return [t for t in targets if any(fnmatch.fnmatchcase(t.name, p) for p in only)]
 
+    def _uses_deprecated_section(self, targets, commands) -> bool:
+        """Whether the config still refers to the shared section by its old name."""
+        sections = set()
+        for target in targets:
+            sections.add(target.palette_key)
+            sections.update(str(path).split(".", 1)[0] for path in target.extra_vars.values())
+            if target.patch and target.patch.strategy == "json_scheme_upsert":
+                sections.add(target.patch.palette_section)
+            if target.reload:
+                sections.update(placeholder_sections(target.reload))
+        for command in commands:
+            sections.update(placeholder_sections(command))
+        return DEPRECATED_SECTION in sections
+
     @staticmethod
     def _set_summary(name: str, stats: Counter, dry_run: bool) -> None:
         action = "Dry run" if dry_run else "Applied"
@@ -126,6 +142,8 @@ class Hueman:
         `publish=False` (usado por `sync`) aplica sin publicar estado nuevo."""
         selected = self._select_targets(only)
         palette = self.palettes.load(name)
+        if self._uses_deprecated_section(selected, [] if only else self.config.post_apply):
+            self.palettes.warn_deprecated()
         # Validar placeholders de reload/post_apply antes de escribir nada.
         for target in selected:
             if target.reload:
@@ -278,7 +296,7 @@ class Hueman:
             # load() ya logueo el motivo; la paleta remota no existe aqui (o es invalida).
             # Sync no debe matar el arranque del shell ni avanzar la revision.
             self.config.logger.warning(
-                f"sync: remote palette '{remote.palette}' is unavailable locally; "
+                f"sync: remote palette '{remote.palette}' could not be loaded; "
                 "skipping")
             return 0, "unknown-palette"
         if failed:

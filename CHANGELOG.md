@@ -2,6 +2,58 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Bug Fixes
+
+- Space the updated date and refresh the latest docs date (f67ddf1)
+- Fail only the target whose template raises (5993892)
+- Read palettes and patch targets as utf-8 (b8cfa7c)
+- Time out hung reload and post_apply commands (1042b8e)
+- Bump the skill version when freezing docs (94522ab)
+- Hide the inactive landing/docs view (d9942da)
+
+### CI
+
+- Bump actions/setup-python to v7.1.0 (5dcd83d)
+- Bump actions/checkout to v7.0.1 (1ae8dac)
+- Pin test runner to ubuntu-24.04 (a7e670d)
+
+### Chore
+
+- Sync main into dev after v0.3.1 (bdf7e6d)
+
+### Documentation
+
+- Bring the latest documentation in line with the code (7ae2914)
+- Qualify what renders from the skeleton alone (96e31f0)
+- Add a palette skeleton and document required sections (b8a332c)
+- Add manual verification notes for YASB and Flow Launcher (766ae9c)
+- Explain what to version with state_sync (418b126)
+- Translate telegram example and config comments to English (c946ebc)
+- Tighten landing copy (c202939)
+- Translate windows examples to English (86062ea)
+- Tighten wording in docs and readme (0be51f9)
+- Add desktop screenshot to windows guide (949c197)
+- Add posting, tuicr and sshub chips with GitHub links (dd0e3ff)
+- Add yasb, flow launcher and telegram to windows guide (bc0bdc8)
+- Add telegram theme sync example and commented targets (da3bd7c)
+
+### Features
+
+- **BREAKING:** Reject a shared section with missing keys (982fde7)
+- Rename the shared color section to base (3aad9b3)
+- Add neovim palette template for hueman.nvim (83025b8)
+- Link tool chips and add posting, tuicr and sshub (2470faa)
+- Redesign landing with demo reel and windows screenshot (cf55395)
+- Add telegram attheme template (4a96746)
+- Add yasb and flow launcher themes (95c726a)
+
+### Testing
+
+- Cover failed reload and post_apply in the set summary (dc12a1b)
+- Cover utf-8 reads of palettes and patch targets (bf42802)
+
 ## [0.3.1] - 2026-11-05
 
 ### Documentation

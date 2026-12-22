@@ -59,9 +59,12 @@ target while work runs. Routine per-path success/skip lines stay hidden unless
 | `-v`, `--verbose` | Show each rendered path, reload command, and post-apply hook |
 | `--only` | Only targets whose name matches (comma or `fnmatch` glob). Does not write state or run `post_apply`. No match → exit 1 |
 
-If a target fails because the palette lacks a key it needs (`palette_key` with
-`extra_vars`, or the `json_scheme_upsert` section), it is skipped with a warning
-that names the target and key; the rest continue and `set` exits 1.
+A target that fails (template not found or raising a Jinja error, missing
+palette key, invalid JSON, read or write error) is skipped with a warning that
+names it. The rest continue and `set` exits 1.
+
+`reload` and `post_apply` commands are stopped after 15 seconds; see
+[Configuration](configuration.md).
 
 ## `status`
 
@@ -74,12 +77,13 @@ Pulls remote state and applies when the remote revision is higher. Meant for
 shell startup (`-q`). No network / no `state_sync` → exit 0 with a notice. An
 unknown placeholder in `reload`/`post_apply` yields the same clean
 `Invalid config` error (exit 1, no traceback) and the revision does not
-advance. If the remote palette is missing locally (or its name is invalid),
-`sync` warns, does not advance the revision, and exits 0.
+advance. If the remote palette cannot be loaded here (missing or invalid
+file), `sync` warns, does not advance the revision, and exits 0. A target that
+fails while applying makes `sync` exit 1.
 
 ## Exit codes (summary)
 
-- Invalid config or palette (including undefined `${name}`) → 1  
+- Invalid config or palette (including undefined `${name}`) → 1; `sync` exits 0 when the remote palette cannot be loaded  
 - Invalid `--var` form → 2  
 - Target render/write error → 1  
 - `reload_failure: error` and hook ≠ 0 → 1 (the rest still runs best-effort)  

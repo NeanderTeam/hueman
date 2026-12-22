@@ -38,12 +38,65 @@ if [[ -e "$CONTENT_DST" ]]; then
   exit 1
 fi
 
+if [[ -d "$SKILLS_SRC" && -e "$SKILLS_DST" ]]; then
+  echo "refusing to overwrite existing skills freeze: $SKILLS_DST" >&2
+  exit 1
+fi
+
+# Read-only pre-check: fail before any mutation if versions.json already
+# has an entry for this tag.
+python3 - "$VERSIONS" "$TAG" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+if any(v.get("id") == sys.argv[2] for v in data.get("versions", [])):
+    raise SystemExit(f"versions.json already has entry {sys.argv[2]}")
+PY
+
+# Keep the skill's frontmatter in step with the release it describes.
+# Only the two version lines are edited; missing files are skipped.
+SKILL_FILES=()
+for skill_file in "skills/hueman/SKILL.md" "$SKILLS_SRC/hueman/SKILL.md"; do
+  [[ -f "$skill_file" ]] && SKILL_FILES+=("$skill_file")
+done
+bump_skills() {  # $1 = check | apply
+  python3 - "$1" "$SEMVER" "${SKILL_FILES[@]}" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+mode, semver, files = sys.argv[1], sys.argv[2], sys.argv[3:]
+RULES = (
+    ("metadata.version", r'(?m)^(  version: )"[^"\n]*"', lambda m: f'{m.group(1)}"{semver}"'),
+    ("compatible-with.hueman", r'(?m)^(    hueman: )"[^"\n]*"', lambda m: f'{m.group(1)}">={semver}"'),
+)
+results = []
+failed = False
+for name in files:
+    path = Path(name)
+    text = path.read_text(encoding="utf-8")
+    for key, pattern, repl in RULES:
+        text, count = re.subn(pattern, repl, text, count=1)
+        if count == 0:
+            print(f"{name}: frontmatter key {key} not found in expected form", file=sys.stderr)
+            failed = True
+    results.append((path, text))
+if failed:
+    raise SystemExit(1)
+if mode == "apply":
+    for path, text in results:
+        path.write_text(text, encoding="utf-8")
+PY
+}
+if [[ ${#SKILL_FILES[@]} -gt 0 ]]; then
+  bump_skills check
+  bump_skills apply
+fi
+
 cp -a "$CONTENT_SRC" "$CONTENT_DST"
 if [[ -d "$SKILLS_SRC" ]]; then
-  if [[ -e "$SKILLS_DST" ]]; then
-    echo "refusing to overwrite existing skills freeze: $SKILLS_DST" >&2
-    exit 1
-  fi
   cp -a "$SKILLS_SRC" "$SKILLS_DST"
 fi
 

@@ -8,6 +8,17 @@ import yaml
 
 PALETTE_NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 
+# Section with the shared UI colors, and its deprecated former name.
+BASE_SECTION = "base"
+DEPRECATED_SECTION = "polybar"
+BASE_KEYS = (
+    "background", "background_alt", "foreground", "primary", "secondary",
+    "alert", "success", "warning", "muted",
+)
+DEPRECATION_MESSAGE = (
+    "'polybar' is deprecated and will be removed in a future release; use 'base'"
+)
+
 
 def is_valid_palette_name(name) -> bool:
     """Nombre seguro: sin separadores de ruta, sin '..', sin espacios ni saltos
@@ -22,6 +33,38 @@ class PaletteLoader:
         self.packaged_dir = packaged_dir
         self.custom_dirs = custom_dirs
         self.logger = logger
+        self._deprecation_warned = False
+
+    def warn_deprecated(self) -> None:
+        """Warn about the `polybar` section name, once per run."""
+        if not self._deprecation_warned:
+            self._deprecation_warned = True
+            self.logger.warning(DEPRECATION_MESSAGE)
+
+    def _normalize_shared_section(self, path: Path, data: dict) -> dict:
+        """Validate the shared color section and expose it under both names.
+
+        The section is optional. When a palette defines both names, each one
+        keeps its own values."""
+        defined = [s for s in (BASE_SECTION, DEPRECATED_SECTION) if s in data]
+        for section in defined:
+            colors = data[section]
+            if not isinstance(colors, dict):
+                self.logger.error(f"Invalid palette {path}: section '{section}' must be a mapping")
+                raise SystemExit(1)
+            missing = [key for key in BASE_KEYS if key not in colors]
+            if missing:
+                self.logger.error(
+                    f"Invalid palette {path}: section '{section}' is missing required keys: "
+                    f"{', '.join(missing)}"
+                )
+                raise SystemExit(1)
+        if DEPRECATED_SECTION in defined:
+            self.warn_deprecated()
+        if len(defined) == 1:
+            colors = data[defined[0]]
+            data = {**data, BASE_SECTION: colors, DEPRECATED_SECTION: colors}
+        return data
 
     def _search_dirs(self):
         # los custom_dirs (en orden declarado) tienen precedencia sobre lo empaquetado
@@ -53,14 +96,14 @@ class PaletteLoader:
             path = d / f"{name}.yaml"
             if path.exists():
                 try:
-                    data = yaml.safe_load(path.read_text())
+                    data = yaml.safe_load(path.read_text(encoding="utf-8"))
                 except yaml.YAMLError as exc:
                     self.logger.error(f"Invalid palette {path}: {exc}")
                     raise SystemExit(1)
                 if not isinstance(data, dict):
                     self.logger.error(f"Invalid palette {path}: expected a YAML mapping")
                     raise SystemExit(1)
-                return data
+                return self._normalize_shared_section(path, data)
         available = ", ".join(self.list_palettes())
         self.logger.error(f"Palette not found: {name}. Available: {available}")
         raise SystemExit(1)

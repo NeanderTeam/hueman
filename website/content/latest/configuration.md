@@ -44,9 +44,19 @@ With `set --dry-run --verbose`, expanded `post_apply` commands are printed.
 
 ## `reload` / `post_apply` failures
 
-Each command's exit code is logged. `reload_failure` (`warn` by default, or
-`error`) decides what happens when one exits ≠ 0; each target may override it,
-and `post_apply` uses the global policy.
+A command that exits ≠ 0 is logged with its exit code; `-v` logs the code of
+every command. `reload_failure` (`warn` by default, or `error`) decides what
+happens then; each target may override it, and `post_apply` uses the global
+policy.
+
+Each command has 15 seconds. After that hueman stops it, logs
+`timed out after 15s` and treats it as exit 124. Without `-v`, hueman captures
+the command's output, so a process left in the background that keeps stdout or
+stderr open also reaches the limit. Redirect its output:
+
+```yaml
+reload: "long-task >/dev/null 2>&1 &"
+```
 
 - `warn`: log a warning and `set` exits 0.
 - `error`: log an error, the remaining steps still run (best-effort), and

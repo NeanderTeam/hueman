@@ -39,14 +39,14 @@ The config directory can be changed with `HUEMAN_TELEGRAM_DIR`. If
 
 ## Palette mapping
 
-The target uses `palette_key: polybar` plus `extra_vars` from `kitty`, so it
+The target uses `palette_key: base` plus `extra_vars` from `kitty`, so it
 works with all 25 packaged palettes:
 
 | Template variable | Source |
 |-------------------|--------|
-| `background`, `background_alt`, `foreground` | `polybar.*` |
-| `primary`, `secondary`, `success`, `alert` | `polybar.*` (accents, counters, checks, errors) |
-| `muted` | `polybar.muted` (secondary text and `dim`) |
+| `background`, `background_alt`, `foreground` | `base.*` |
+| `primary`, `secondary`, `success`, `alert` | `base.*` (accents, counters, checks, errors) |
+| `muted` | `base.muted` (timestamps, hints and the greys, `dim`) |
 | `bg0h`, `bg2` | `kitty.color0`, `kitty.inactive_border_color` |
 | `blu`, `pur`, `aqu` | `kitty.color12`, `color13`, `color14` |
 

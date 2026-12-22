@@ -77,7 +77,7 @@ targets:
   # starship prompt).
   starship:
     template: starship_block.toml.j2
-    palette_key: polybar
+    palette_key: base
     mode: patch
     patch:
       marker_regex: '# --- Bloque gestionado por (?:theme_manager\.py|hueman).*?\[palettes\.dotfiles\][^\[]*'
@@ -96,10 +96,20 @@ targets:
   # paths exist, useful for "only if tool X is installed".
   # windhawk_taskbar:
   #   template: windhawk_taskbar.json.j2
-  #   palette_key: polybar
+  #   palette_key: base
   #   skip_if_missing_parent: true
   #   skip_unless_path_exists: "/mnt/c/Windows/System32/schtasks.exe"
   #   outputs: ["/mnt/c/Users/ME/AppData/Local/DotfilesTheme/taskbar-colors.json"]
+
+  # --- Neovim colorscheme (hueman.nvim plugin). Renders only the palette
+  # table, as a Lua module named `hueman_palette`; the highlights live in the
+  # plugin. Run `:colorscheme hueman` again to pick up a new palette.
+  # nvim_hueman:
+  #   template: nvim_hueman_palette.lua.j2
+  #   palette_key: kitty
+  #   mode: overwrite
+  #   outputs: ["~/.config/nvim/lua/hueman_palette.lua"]
+  #   skip_unless_path_exists: "~/.config/nvim"
 
   # --- YASB and Flow Launcher (Windows, from WSL). They require `win_home` in
   # `vars` (e.g. "/mnt/c/Users/ME"). YASB: `patch` only replaces the
@@ -108,7 +118,7 @@ targets:
   # in Settings > Appearance, and reselect it to see changes.
   # yasb_theme:
   #   template: yasb_root.css.j2
-  #   palette_key: polybar
+  #   palette_key: base
   #   extra_vars:
   #     border_active: kitty.active_border_color
   #     border_inactive: kitty.inactive_border_color
@@ -121,7 +131,7 @@ targets:
   #
   # flowlauncher_theme:
   #   template: flowlauncher_theme.xaml.j2
-  #   palette_key: polybar
+  #   palette_key: base
   #   extra_vars:
   #     border_active: kitty.active_border_color
   #   mode: overwrite
@@ -135,7 +145,7 @@ targets:
   # timeout so it does not block.
   # telegram_theme:
   #   template: telegram.attheme.j2
-  #   palette_key: polybar
+  #   palette_key: base
   #   extra_vars:
   #     bg0h: kitty.color0
   #     bg2: kitty.inactive_border_color
