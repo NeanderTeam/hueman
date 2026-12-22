@@ -48,8 +48,8 @@ If the name matches a packaged palette, **the custom one wins**.
 ## Required and optional sections
 
 The `base` section may be omitted as a whole, but when it is there all nine keys
-are required. Templates that use `palette_key: base` render completely from the
-skeleton.
+are required. Templates that use `palette_key: base` and take no `extra_vars`
+render completely from the skeleton.
 
 The other sections are per tool. You need one only if your config has a target
 that reads it. To write one, copy it from a
@@ -96,7 +96,7 @@ To keep such a target without adding the section, point its `extra_vars` at
   exit 1 with `unknown placeholder` before anything is written.
 
 In the config written by `hueman init`, the active `kitty` target is therefore
-skipped and `starship` is patched.
+skipped, and `starship` is patched if `~/.config/starship.toml` already exists.
 
 Inside a section, a variable the template asks for and the palette does not
 provide renders **empty**, with no error. Keep the same keys the packaged
