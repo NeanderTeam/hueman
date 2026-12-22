@@ -23,6 +23,8 @@ All notable changes to this project are documented here.
 
 ### Documentation
 
+- Qualify what renders from the skeleton alone (96e31f0)
+- Add a palette skeleton and document required sections (b8a332c)
 - Add manual verification notes for YASB and Flow Launcher (766ae9c)
 - Explain what to version with state_sync (418b126)
 - Translate telegram example and config comments to English (c946ebc)
