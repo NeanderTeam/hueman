@@ -21,7 +21,7 @@ logger = logging.getLogger("hueman-tests")
 def _target(out):
     return Target.from_dict("telegram_theme", {
         "template": "telegram.attheme.j2",
-        "palette_key": "polybar",
+        "palette_key": "base",
         "mode": "overwrite",
         "extra_vars": {
             "bg0h": "kitty.color0",
@@ -63,7 +63,7 @@ def test_renders_on_every_palette_without_pi_section(name, tmp_path):
 def test_argb_conversion_is_signed_32_bit(tmp_path):
     palette = yaml.safe_load((PALETTE_DIR / "dracula.yaml").read_text())
     text = _render(tmp_path, "dracula")
-    bg = palette["polybar"]["background"].lstrip("#")  # #282a36
+    bg = palette["base"]["background"].lstrip("#")  # #282a36
     expected = int("ff" + bg, 16) - 2**32
     values = dict(ln.split("=") for ln in text.splitlines() if ln)
 

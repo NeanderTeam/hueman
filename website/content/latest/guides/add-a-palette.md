@@ -23,7 +23,7 @@ If the name matches a packaged palette, **the custom one wins**.
 
 ## Useful minimal shape
 
-Almost every generic template reads the `polybar` section. Terminal templates
+Almost every generic template reads the `base` section. Terminal templates
 read `kitty`. Copy a packaged palette and change the hex values:
 
 ```yaml
@@ -35,7 +35,7 @@ kitty:
   background: "#1a1a1a"
   # ... color0-15, cursor, tabs, etc.
 
-polybar:
+base:
   background: "#1a1a1a"
   background_alt: "#2a2a2a"
   foreground: "#e0e0e0"
@@ -47,8 +47,10 @@ polybar:
   muted: "#7f849c"
 ```
 
-Keep the **same keys** your templates use. A key the template asks for and the
-palette does not provide renders **empty**, with no error. Only an
+All nine `base` keys are required when the section is present; a missing one is
+an error that names it (see [the `base` section](../palettes.md)). In other
+sections, keep the **same keys** your templates use. A key the template asks for and the
+palette does not provide renders **empty**, with no error. Beyond `base`, only an
 `extra_vars` path or a `json_scheme_upsert` section fails (warning + exit 1).
 If `palette_key` is not a section of the palette, the target is skipped with an
 WARNING log (`palette has no '<key>' section; skipped`) and exit 0.

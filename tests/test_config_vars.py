@@ -190,7 +190,7 @@ def test_cli_var_value_may_contain_equals(tmp_path, monkeypatch, capsys):
 
 def _set_cfg(tmp_path):
     (tmp_path / "pal").mkdir()
-    (tmp_path / "pal/mine.yaml").write_text("name: mine\nbase: {bg: '#000000'}\nkitty: {bg: '#000000'}\n")
+    (tmp_path / "pal/mine.yaml").write_text("name: mine\nkitty: {bg: '#000000'}\n")
     (tmp_path / "tpl").mkdir()
     (tmp_path / "tpl/t.j2").write_text("hello\n")
     return write_cfg(tmp_path, f"""

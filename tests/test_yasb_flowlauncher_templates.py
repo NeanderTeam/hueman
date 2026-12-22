@@ -30,7 +30,7 @@ def _env():
 def _yasb_target(out):
     return Target.from_dict("yasb_theme", {
         "template": "yasb_root.css.j2",
-        "palette_key": "polybar",
+        "palette_key": "base",
         "extra_vars": {
             "border_active": "kitty.active_border_color",
             "border_inactive": "kitty.inactive_border_color",
@@ -45,7 +45,7 @@ def _yasb_target(out):
 def _flow_target(out):
     return Target.from_dict("flowlauncher_theme", {
         "template": "flowlauncher_theme.xaml.j2",
-        "palette_key": "polybar",
+        "palette_key": "base",
         "extra_vars": {"border_active": "kitty.active_border_color"},
         "mode": "overwrite",
         "outputs": [str(out)],
@@ -90,7 +90,7 @@ def test_yasb_patch_is_idempotent_and_keeps_surrounding_rules(tmp_path):
     assert len(ROOT_RE.findall(second)) == 1
     assert second.startswith(before) and second.endswith(after)
     assert "--old" not in second
-    assert palette["polybar"]["primary"] in second
+    assert palette["base"]["primary"] in second
 
 
 def test_yasb_patch_on_missing_styles_creates_nothing(tmp_path):
@@ -107,7 +107,7 @@ def test_flow_xaml_is_valid_xml_with_coherent_is_dark(name, tmp_path):
 
     dom = xml.dom.minidom.parseString(text.encode("utf-8"))
     assert dom.documentElement.tagName == "ResourceDictionary"
-    expected = "True" if is_dark(_palette(name)["polybar"]["background"]) else "False"
+    expected = "True" if is_dark(_palette(name)["base"]["background"]) else "False"
     assert f"IsDark: {expected}" in text
     assert "{{" not in text and "{%" not in text
 

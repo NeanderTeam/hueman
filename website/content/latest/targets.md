@@ -55,46 +55,47 @@ Does not create new files. Strategies:
 ## Packaged templates
 
 Each `.j2` under `hueman/templates/` expects a specific palette section. `—` in
-notes means nothing extra.
+notes means nothing extra. `polybar` is a deprecated alias of `base`
+(see [Palettes](palettes.md)).
 
 | Template | Tool | `palette_key` | Notes |
 |----------|------|---------------|-------|
-| `atuin_theme.toml.j2` | atuin | `polybar` | — |
-| `bottom_theme.toml.j2` | bottom | `polybar` | — |
-| `bspwm_colors.conf.j2` | bspwm | `polybar` | — |
-| `claude_statusline.sh.j2` | Claude Code status line | `polybar` | — |
-| `dunst_colors.conf.j2` | dunst | `polybar` | — |
-| `fzf_opts.j2` | fzf | `polybar` | — |
+| `atuin_theme.toml.j2` | atuin | `base` | — |
+| `bottom_theme.toml.j2` | bottom | `base` | — |
+| `bspwm_colors.conf.j2` | bspwm | `base` | — |
+| `claude_statusline.sh.j2` | Claude Code status line | `base` | — |
+| `dunst_colors.conf.j2` | dunst | `base` | — |
+| `fzf_opts.j2` | fzf | `base` | — |
 | `fzf_theme.j2` | fzf (loader) | — | Does not read palette variables |
-| `flowlauncher_theme.xaml.j2` | Flow Launcher | `polybar` | `extra_vars`: `border_active: kitty.active_border_color`. See [Windows and WSL](guides/windows.md) |
-| `herdr_theme_custom.toml.j2` | herdr | `polybar` | — |
-| `k9s_theme.yaml.j2` | k9s | `polybar` | — |
+| `flowlauncher_theme.xaml.j2` | Flow Launcher | `base` | `extra_vars`: `border_active: kitty.active_border_color`. See [Windows and WSL](guides/windows.md) |
+| `herdr_theme_custom.toml.j2` | herdr | `base` | — |
+| `k9s_theme.yaml.j2` | k9s | `base` | — |
 | `kitty.conf.j2` | kitty | `kitty` | — |
 | `lazydocker_theme.yml.j2` | lazydocker | — | Does not read palette variables |
-| `leaf_theme.toml.j2` | leaf | `polybar` | — |
-| `newt_colors.j2` | newt / whiptail | `polybar` | — |
+| `leaf_theme.toml.j2` | leaf | `base` | — |
+| `newt_colors.j2` | newt / whiptail | `base` | — |
 | `nvim_nightfox_theme.lua.j2` | Neovim (nightfox) | `kitty` | — |
 | `omp.omp.json.j2` | oh-my-posh | `omp` | `jinja_delimiters: ["[[", "]]"]`: JSON already uses Go `{{ }}` |
-| `opencode_theme.json.j2` | opencode | `polybar` | Needs `extra_vars`: `active_border_color`, `inactive_border_color`, `color4`, `color5`, `color13`. Source is up to you; the `kitty` section has them |
+| `opencode_theme.json.j2` | opencode | `base` | Needs `extra_vars`: `active_border_color`, `inactive_border_color`, `color4`, `color5`, `color13`. Source is up to you; the `kitty` section has them |
 | `pi_theme.json.j2` | pi | `pi` | Reads full `pi.vars` |
-| `polybar_colors.ini.j2` | polybar | `polybar` | — |
-| `posting_theme.yaml.j2` | posting | `polybar` | `extra_vars`: `panel: pi.vars.elevatedBg` |
-| `qutebrowser_github.user.js.j2` | qutebrowser (GitHub userstyle) | `polybar` | — |
-| `qutebrowser_google.user.js.j2` | qutebrowser (Google userstyle) | `polybar` | — |
-| `qutebrowser_hteam.user.js.j2` | qutebrowser (hteam userstyle) | `polybar` | — |
-| `qutebrowser_theme.py.j2` | qutebrowser | `polybar` | On Windows: see [Windows and WSL](guides/windows.md) |
-| `rofi_theme.rasi.j2` | rofi | `polybar` | — |
-| `sshub_theme.toml.j2` | sshub | `polybar` | — |
-| `starship_block.toml.j2` | starship | `polybar` | Meant for `patch`; see `hueman/data/hueman.config.example.yaml` (or `hueman init`) |
-| `telegram.attheme.j2` | Telegram (Android cloud theme) | `polybar` | `extra_vars`: `bg0h`, `bg2`, `blu`, `pur`, `aqu` (from `kitty`). See [Windows and WSL](guides/windows.md#telegram) |
+| `polybar_colors.ini.j2` | polybar | `base` | — |
+| `posting_theme.yaml.j2` | posting | `base` | `extra_vars`: `panel: pi.vars.elevatedBg` |
+| `qutebrowser_github.user.js.j2` | qutebrowser (GitHub userstyle) | `base` | — |
+| `qutebrowser_google.user.js.j2` | qutebrowser (Google userstyle) | `base` | — |
+| `qutebrowser_hteam.user.js.j2` | qutebrowser (hteam userstyle) | `base` | — |
+| `qutebrowser_theme.py.j2` | qutebrowser | `base` | On Windows: see [Windows and WSL](guides/windows.md) |
+| `rofi_theme.rasi.j2` | rofi | `base` | — |
+| `sshub_theme.toml.j2` | sshub | `base` | — |
+| `starship_block.toml.j2` | starship | `base` | Meant for `patch`; see `hueman/data/hueman.config.example.yaml` (or `hueman init`) |
+| `telegram.attheme.j2` | Telegram (Android cloud theme) | `base` | `extra_vars`: `bg0h`, `bg2`, `blu`, `pur`, `aqu` (from `kitty`). See [Windows and WSL](guides/windows.md#telegram) |
 | `termux_colors.properties.j2` | Termux | `kitty` | See [Termux and proot](guides/termux.md) |
 | `tmux.conf.j2` | tmux | `tmux` | — |
-| `tuicr_theme.toml.j2` | tuicr | `polybar` | — |
+| `tuicr_theme.toml.j2` | tuicr | `base` | — |
 | `wezterm_colors.lua.j2` | WezTerm | `kitty` | See [Windows and WSL](guides/windows.md) |
-| `windhawk_taskbar.json.j2` | Windhawk (taskbar) | `polybar` | See [Windows and WSL](guides/windows.md) |
-| `yasb_root.css.j2` | YASB | `polybar` | `patch` of the `:root` block; `extra_vars`: `border_active`, `border_inactive`. See [Windows and WSL](guides/windows.md) |
-| `yazi_theme.toml.j2` | yazi | `polybar` | — |
-| `zen_theme.json.j2` | Zen Browser | `polybar` | — |
+| `windhawk_taskbar.json.j2` | Windhawk (taskbar) | `base` | See [Windows and WSL](guides/windows.md) |
+| `yasb_root.css.j2` | YASB | `base` | `patch` of the `:root` block; `extra_vars`: `border_active`, `border_inactive`. See [Windows and WSL](guides/windows.md) |
+| `yazi_theme.toml.j2` | yazi | `base` | — |
+| `zen_theme.json.j2` | Zen Browser | `base` | — |
 
 `palette_key` and `extra_vars` were checked by rendering each template against
 `catppuccin-mocha`. Output paths are declared by each user.
