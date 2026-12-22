@@ -13,11 +13,22 @@
       "notes": "Working docs tip; tracks mainline after each merge to dev/main."
     },
     {
+      "id": "v0.4.0",
+      "label": "v0.4.0",
+      "semver": "0.4.0",
+      "channel": "release",
+      "status": "current",
+      "updated": "2026-12-22",
+      "contentDir": "content/v0.4.0",
+      "changelogSource": "CHANGELOG.md",
+      "notes": "Frozen snapshot matching the v0.4.0 release tag."
+    },
+    {
       "id": "v0.3.1",
       "label": "v0.3.1",
       "semver": "0.3.1",
       "channel": "release",
-      "status": "current",
+      "status": "supported",
       "updated": "2026-11-05",
       "contentDir": "content/v0.3.1",
       "changelogSource": "CHANGELOG.md",
