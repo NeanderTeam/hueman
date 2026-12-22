@@ -108,3 +108,31 @@ def test_cli_help_shows_scannable_examples(monkeypatch, capsys):
     set_help = capsys.readouterr().out
     assert "hueman set gruvbox --only kitty,starship" in set_help
     assert "hueman set gruvbox --verbose" in set_help
+
+
+def test_template_error_fails_only_its_target(tmp_path, caplog):
+    (tmp_path / "broken.j2").write_text("{{ missing.lstrip('#') }}\n")
+    (tmp_path / "theme.j2").write_text("theme={{ theme_name }}\n")
+    (tmp_path / "galaxy.yaml").write_text("kitty: {}\n")
+    (tmp_path / "hueman.yaml").write_text(
+        f"state_file: {tmp_path / 'state'}\n"
+        f"palette_dirs: [{tmp_path}]\n"
+        f"template_dirs: [{tmp_path}]\n"
+        "targets:\n"
+        "  broken:\n"
+        "    template: broken.j2\n"
+        "    palette_key: kitty\n"
+        f"    outputs: ['{tmp_path / 'broken.conf'}']\n"
+        "  after:\n"
+        "    template: theme.j2\n"
+        "    palette_key: kitty\n"
+        f"    outputs: ['{tmp_path / 'after.conf'}']\n"
+    )
+    app = Hueman(HuemanConfig(tmp_path / "hueman.yaml"))
+
+    with caplog.at_level(logging.WARNING, logger="hueman"):
+        assert app.set_theme("galaxy") == ["broken"]
+
+    assert (tmp_path / "after.conf").read_text() == "theme=galaxy\n"
+    assert not (tmp_path / "broken.conf").exists()
+    assert "broken: template error ('missing' is undefined)" in caplog.text
