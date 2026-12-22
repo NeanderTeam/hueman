@@ -12,7 +12,7 @@ body = """
 {% for group, commits in commits | group_by(attribute="group") %}
     ### {{ group | striptags | trim | upper_first }}
     {% for commit in commits %}
-        - {{ commit.message | upper_first }} ({{ commit.id | truncate(length=7, end="") }})\
+        - {% if commit.breaking %}**BREAKING:** {% endif %}{{ commit.message | upper_first }} ({{ commit.id | truncate(length=7, end="") }})\
     {% endfor %}
 {% endfor %}\n
 """
@@ -51,3 +51,5 @@ sort_commits = "newest"
 
 [bump]
 initial_tag = "v0.1.0"
+# While on 0.x a breaking change bumps the minor. Remove when moving to 1.0.
+breaking_always_bump_major = false
