@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### CI
+
+- Deploy website to the home server (e789d05)
+
 ## [0.4.0] - 2026-12-22
 
 ### Bug Fixes
