@@ -187,6 +187,13 @@ def _apply_json_scheme_upsert(original: str, kitty: dict, scheme_name: str) -> s
     return json.dumps(data, indent=4, ensure_ascii=False) + "\n"
 
 
+def _read_patch_file(path: Path, target_name: str) -> str:
+    try:
+        return path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        raise TargetRenderError(f"{target_name}: {path} is not valid UTF-8") from exc
+
+
 def render_patch(env, target, name, palette, dry_run, logger, stats=None, verbose: bool = False) -> bool:
     patch = target.patch
     if _missing_palette_section(target, palette, logger, stats):
@@ -202,7 +209,7 @@ def render_patch(env, target, name, palette, dry_run, logger, stats=None, verbos
                     logger.info(f"{target.name}: {out} not found; skipped")
                 _record(stats, "skipped")
                 continue
-            original = out.read_text(encoding="utf-8")
+            original = _read_patch_file(out, target.name)
             try:
                 content = _apply_json_scheme_upsert(original, section, scheme_name)
             except json.JSONDecodeError as exc:
@@ -232,7 +239,7 @@ def render_patch(env, target, name, palette, dry_run, logger, stats=None, verbos
                 logger.info(f"{target.name}: {out} not found; skipped")
             _record(stats, "skipped")
             continue
-        original = out.read_text(encoding="utf-8")
+        original = _read_patch_file(out, target.name)
         content = _apply_regex_splice(original, rendered, patch, logger)
         _write(out, content, dry_run, logger, stats, verbose, target.make_executable)
         wrote = True

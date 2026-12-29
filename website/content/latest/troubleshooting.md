@@ -7,7 +7,8 @@
 | `Invalid palette <path>: ...` | Palette YAML does not parse, its root is not a mapping, or `base` / `polybar` is not a mapping |
 | `Invalid palette <path>: section 'base' is missing required keys: ...` | `base` (or `polybar`) must have all [nine keys](palettes.md) or be left out. Exit 1, nothing is written |
 | `'polybar' is deprecated ... use 'base'` | A palette or your config still uses the [old section name](palettes.md) |
-| `UnicodeDecodeError` traceback | A palette or a file being patched is not UTF-8 |
+| `Invalid palette <path>: expected UTF-8` | Save the named palette as UTF-8. `set` exits with code 1 before writing any files |
+| `<target>: <path> is not valid UTF-8` | Save the existing file as UTF-8 before patching it. Only that target fails, and the file stays unchanged |
 | `Invalid palette name: '...'` | Only letters, digits, `.`, `_`, `-`; must start with a letter or digit |
 | `Invalid config: <path>: invalid YAML: ...` / `expected a YAML mapping at the root` | Config does not parse or root is not a mapping |
 | `Invalid config: ... variable '${name}' is undefined` / `vars.<name> ...` | Undefined `${...}` in `vars`, invalid name, non-string value, or nested `${...}` |

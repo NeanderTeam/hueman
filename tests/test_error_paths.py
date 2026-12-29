@@ -51,9 +51,11 @@ def test_cli_invalid_config_exits_one_without_traceback(tmp_path, monkeypatch, c
     assert str(cfg) in capsys.readouterr().err
 
 
-def test_cli_set_with_broken_palette_keeps_previous_state(tmp_path, monkeypatch):
+@pytest.mark.parametrize("body", [b"a: [\n", b"name: \xff\n"])
+def test_cli_set_with_broken_palette_keeps_previous_state(tmp_path, monkeypatch, caplog, body):
     (tmp_path / "ok.yaml").write_text("n: 1\n")
-    (tmp_path / "broken.yaml").write_text("a: [\n")
+    broken = tmp_path / "broken.yaml"
+    broken.write_bytes(body)
     state = tmp_path / "state"
     cfg = tmp_path / "c.yaml"
     cfg.write_text(f"state_file: {state}\npalette_dirs: [{tmp_path}]\ntargets: {{}}\n")
@@ -66,3 +68,26 @@ def test_cli_set_with_broken_palette_keeps_previous_state(tmp_path, monkeypatch)
         else:
             hueman.main()
     assert state.read_text() == "ok\n"
+    assert f"Invalid palette {broken}" in caplog.text
+
+
+@pytest.mark.parametrize("strategy", ["regex_splice", "json_scheme_upsert"])
+def test_set_non_utf8_patch_only_fails_that_target(tmp_path, monkeypatch, caplog, capsys, strategy):
+    bad, good = tmp_path / "bad.conf", tmp_path / "good.conf"
+    bad.write_bytes(b"leave me \xff\n")
+    (tmp_path / "t.j2").write_text("{{ theme_name }}\n")
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text(
+        f"template_dirs: [{tmp_path}]\ntargets:\n"
+        f"  broken:\n    mode: patch\n    outputs: ['{bad}']\n"
+        f"    patch: {{strategy: {strategy}}}\n"
+        f"  working:\n    template: t.j2\n    outputs: ['{good}']\n"
+    )
+    monkeypatch.setattr(sys, "argv", ["hueman", "--config", str(cfg), "set", "gruvbox"])
+    with pytest.raises(SystemExit) as exc:
+        hueman.main()
+    assert exc.value.code == 1
+    assert f"broken: {bad} is not valid UTF-8" in caplog.text
+    assert "Failed targets: broken" in capsys.readouterr().err
+    assert bad.read_bytes() == b"leave me \xff\n"
+    assert good.read_text() == "gruvbox\n"
