@@ -12,6 +12,11 @@ All notable changes to this project are documented here.
 
 - Deploy website to the home server (e789d05)
 
+### Documentation
+
+- Show contributors (95a9d88)
+- Add review rules for the PR review bot (dfc6255)
+
 ## [0.4.0] - 2026-12-22
 
 ### Bug Fixes
