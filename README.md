@@ -95,6 +95,12 @@ The repo is self-contained: nothing inside imports code from outside itself,
 except the external config each user provides. A dotfiles repo only needs
 `hueman` installed and its own `hueman.config.yaml`.
 
+## Contributors
+
+<a href="https://github.com/NeanderTeam/hueman/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=NeanderTeam/hueman" alt="Contributors" />
+</a>
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
