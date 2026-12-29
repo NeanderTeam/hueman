@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- Report non-UTF-8 palettes and patch files without a traceback (2a925f0)
+
 ### CI
 
 - Deploy website to the home server (e789d05)
