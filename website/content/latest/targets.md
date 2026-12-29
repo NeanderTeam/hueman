@@ -49,7 +49,9 @@ parents unless `skip_if_missing_parent`.
 
 ## Patch
 
-Does not create new files. The file being patched is read as UTF-8. Strategies:
+Does not create new files. Both strategies read the existing file as UTF-8.
+If decoding fails, `set` names the file and leaves it unchanged. The target
+fails, other targets still run, and `set` exits with code 1.
 
 - `regex_splice` — block via `marker_regex` or `marker_begin`/`marker_end`,
   with optional `replacements` and `ensure_after`. With `marker_regex`, if

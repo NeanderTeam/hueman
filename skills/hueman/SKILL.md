@@ -61,7 +61,7 @@ hueman --config CFG set PALETTE               # real apply
 
 - The shared color section is `base`, with nine keys: `background`, `background_alt`, `foreground`, `primary`, `secondary`, `alert`, `success`, `warning`, `muted`. A palette may omit it, but an incomplete one stops `set` with `Invalid palette ... is missing required keys` (exit 1, nothing written). The name `base` is reserved for this.
 - `polybar` is the deprecated name of `base`. It still works and logs one deprecation warning. Use `base` in new palettes and configs.
-- Palettes and patched files must be UTF-8; otherwise `set` ends in a `UnicodeDecodeError` traceback.
+- Palettes and patched files must be UTF-8. On a decoding error, `set` names the file and exits with code 1. An invalid palette stops the run before any writes. An invalid patch file stays unchanged and other targets still run.
 - `reload` and `post_apply` commands are stopped after 15 seconds (exit 124). Without `-v` a background process that keeps stdout or stderr open also times out; redirect its output.
 - A Jinja error in one template (`template error`) fails that target only; the others are still written and the exit code is 1.
 - Unknown `palette_key`: if the target's `palette_key` is not a top-level section of the palette, the target is skipped with a WARNING `... palette has no '<key>' section; skipped` (exit 0, not an error). Compare it with the palette's top-level keys.

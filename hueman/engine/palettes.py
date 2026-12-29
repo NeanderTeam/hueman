@@ -97,6 +97,9 @@ class PaletteLoader:
             if path.exists():
                 try:
                     data = yaml.safe_load(path.read_text(encoding="utf-8"))
+                except UnicodeDecodeError:
+                    self.logger.error(f"Invalid palette {path}: expected UTF-8")
+                    raise SystemExit(1)
                 except yaml.YAMLError as exc:
                     self.logger.error(f"Invalid palette {path}: {exc}")
                     raise SystemExit(1)
